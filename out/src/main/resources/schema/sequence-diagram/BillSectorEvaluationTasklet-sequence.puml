@@ -1,0 +1,99 @@
+@startuml BillSectorEvaluationTasklet Sequence Diagram
+!theme plain
+skinparam sequenceMessageAlign center
+
+participant "Spring Batch" as Batch
+participant "BillSectorEvaluationTasklet" as BET
+participant "PreDataContextHolder" as CH
+participant "RestTemplate" as RT
+participant "Bill Management API" as API
+participant "Com01SectorDataTasklet" as COM
+participant "Pay01SectorDataTasklet" as PAY
+participant "Inv01SectorDataTasklet" as INV
+participant "Psc01SectorDataTasklet" as PSC
+
+Batch -> BET: execute(contribution, chunkContext)
+activate BET
+
+BET -> CH: getAll()
+activate CH
+CH --> BET: List<PreData>
+deactivate CH
+
+loop 각 PreData 처리
+    alt 발송 제외 대상 (billSendExcluded = true)
+        BET -> BET: 스킵
+        note right: excludedAccounts++
+    else 발송 대상
+        BET -> BET: getSectorsForGeneration(billOperCyclCd, preData)
+        activate BET
+        
+        BET -> RT: exchange(POST, url, requestBody)
+        activate RT
+        note right of RT
+            POST /api/v1/bill-sectors/for-generation
+            Body: {billOperCyclCd, preData}
+        end note
+        
+        RT -> API: POST 요청
+        activate API
+        API --> RT: List<Map<String, Object>>
+        deactivate API
+        
+        RT --> BET: ResponseEntity<List<Map>>
+        deactivate RT
+        deactivate BET
+        
+        loop 각 섹터 처리
+            BET -> BET: processSectorData(preData, sector, details, sectorCd)
+            activate BET
+            
+            alt sectorCd = "COM01"
+                BET -> COM: generateAndSave(preData, sector, details)
+                activate COM
+                COM --> BET: 완료
+                deactivate COM
+                
+            else sectorCd = "PAY01"
+                BET -> PAY: generateAndSave(preData, sector, details)
+                activate PAY
+                PAY --> BET: 완료
+                deactivate PAY
+                
+            else sectorCd = "INV01"
+                BET -> INV: generateAndSave(preData, sector, details)
+                activate INV
+                INV --> BET: 완료
+                deactivate INV
+                
+            else sectorCd = "PSC01"
+                BET -> PSC: generateAndSave(preData, sector, details)
+                activate PSC
+                PSC --> BET: 완료
+                deactivate PSC
+                
+            else 알 수 없는 섹터
+                BET -> BET: log.warn()
+                note right: 경고 로그 출력
+            end
+            
+            deactivate BET
+            note right: totalSectorsGenerated++
+        end
+        
+        note right: processedAccounts++
+    end
+end
+
+BET --> Batch: RepeatStatus.FINISHED
+deactivate BET
+
+note over BET
+    최종 통계:
+    - totalAccounts
+    - excludedAccounts
+    - processedAccounts
+    - totalSectorsGenerated
+end note
+
+@enduml

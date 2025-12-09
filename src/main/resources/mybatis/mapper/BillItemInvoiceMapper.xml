@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.skb.billing.wireless.infra.mybatis.mapper.BillItemInvoiceMapper">
+
+    <!-- 세금 포함 청구 항목 조회 (ZINV_SVC_INV_SPC와 JOIN) -->
+    <select id="selectBillItemsWithTax" resultType="map">
+        SELECT
+            A.INV_DT as invDt,
+            A.ACNT_NUM as acntNum,
+            A.LCL_CD as lclCd,
+            A.MCL_CD as mclCd,
+            A.BILL_ITM_CD as billItmCd,
+            A.BILL_ITM_AMT as billItmAmt,
+            B.SURTAX_EXL_AMT as surtaxExlAmt,
+            B.SPLY_PRC_AMT as splyPrcAmt,
+            B.SURTAX_AMT as surtaxAmt
+        FROM BILLING.ZINV_BILL_ITM_INV_SPC A
+        INNER JOIN BILLING.ZINV_SVC_INV_SPC B
+            ON A.INV_DT = B.INV_DT
+           AND A.ACNT_NUM = B.ACNT_NUM
+        WHERE A.INV_DT = #{invDt}
+          AND A.ACNT_NUM = #{acntNum}
+        ORDER BY A.LCL_CD, A.MCL_CD, A.BILL_ITM_CD
+    </select>
+
+    <!-- 세금 제외 청구 항목 조회 -->
+    <select id="selectBillItemsWithoutTax" resultType="map">
+        SELECT
+            INV_DT as invDt,
+            ACNT_NUM as acntNum,
+            LCL_CD as lclCd,
+            MCL_CD as mclCd,
+            BILL_ITM_CD as billItmCd,
+            BILL_ITM_AMT as billItmAmt
+        FROM BILLING.ZINV_BILL_ITM_INV_SPC
+        WHERE INV_DT = #{invDt}
+          AND ACNT_NUM = #{acntNum}          
+        ORDER BY LCL_CD, MCL_CD, BILL_ITM_CD
+    </select>
+
+</mapper>

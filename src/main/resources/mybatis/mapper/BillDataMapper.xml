@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.skb.billing.wireless.infra.mybatis.mapper.BillDataMapper">
+
+    <!-- 청구서 섹터 데이터 INSERT -->
+    <insert id="insertBillData">
+        INSERT INTO BILLING.ZINV_TMTH_BILL (
+            ACNT_NUM,
+            SECT_CL_CD,
+            SER_NUM,
+            BILL_OPER_NUM,
+            BILL_DATA
+        ) VALUES (
+            #{acntNum},
+            #{sectClCd},
+            #{serNum},
+            #{billOperNum},
+            JSON(#{billData})
+        )
+    </insert>
+
+    <!-- 청구번호와 섹터코드로 데이터 존재 여부 확인 -->
+    <select id="existsBillData" resultType="int">
+        SELECT COUNT(*)
+        FROM BILLING.ZINV_TMTH_BILL
+        WHERE ACNT_NUM = #{acntNum}
+          AND SECT_CL_CD = #{sectClCd}
+    </select>
+
+    <!-- 청구번호와 섹터코드로 데이터 삭제 -->
+    <delete id="deleteBillData">
+        DELETE FROM BILLING.ZINV_TMTH_BILL
+        WHERE ACNT_NUM = #{acntNum}
+          AND SECT_CL_CD = #{sectClCd}
+    </delete>
+
+</mapper>

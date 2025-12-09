@@ -1,0 +1,43 @@
+-- ========================================
+-- 테이블명: BILLING.ZINV_SVC_INV_SPC
+-- 설명: 서비스 청구 스펙 데이터
+-- ========================================
+
+-- 기존 테이블 삭제 (존재 시)
+DROP TABLE BILLING.ZINV_SVC_INV_SPC CASCADE CONSTRAINTS;
+
+-- 테이블 생성
+CREATE TABLE BILLING.ZINV_SVC_INV_SPC (
+    INV_DT              VARCHAR2(8)     NOT NULL,   -- 청구년월 (PK)
+    ACNT_NUM            VARCHAR2(50)    NOT NULL,   -- 계정번호 (PK)
+    INV_AMT             NUMBER(15,2),               -- 청구금액
+    COL_BAMT            NUMBER(15,2),               -- 미납금액 (Collection Balance Amount)
+    COM_BAMT_MONTHS     NUMBER(10,0),               -- 미납개월수 (Collection Balance Amount Months)
+    SURTAX_EXL_AMT      NUMBER(15,2),               -- 부가세제외금액
+    SPLY_PRC_AMT        NUMBER(15,2),               -- 공급가액
+    SURTAX_AMT          NUMBER(15,2),               -- 부가세
+    CREATED_AT          TIMESTAMP       DEFAULT SYSTIMESTAMP NOT NULL,  -- 생성일시
+    UPDATED_AT          TIMESTAMP,                  -- 수정일시
+    CONSTRAINT PK_ZINV_SVC_INV_SPC PRIMARY KEY (INV_DT, ACNT_NUM)
+);
+
+-- 인덱스 생성
+CREATE INDEX IDX_ZINV_SVC_INV_SPC_01 ON BILLING.ZINV_SVC_INV_SPC(ACNT_NUM);
+CREATE INDEX IDX_ZINV_SVC_INV_SPC_02 ON BILLING.ZINV_SVC_INV_SPC(INV_DT);
+
+-- 테이블 코멘트
+COMMENT ON TABLE BILLING.ZINV_SVC_INV_SPC IS '서비스 청구 스펙 데이터';
+
+-- 컬럼 코멘트
+COMMENT ON COLUMN BILLING.ZINV_SVC_INV_SPC.INV_DT IS '청구년월';
+COMMENT ON COLUMN BILLING.ZINV_SVC_INV_SPC.ACNT_NUM IS '계정번호';
+COMMENT ON COLUMN BILLING.ZINV_SVC_INV_SPC.INV_AMT IS '청구금액';
+COMMENT ON COLUMN BILLING.ZINV_SVC_INV_SPC.COL_BAMT IS '미납금액';
+COMMENT ON COLUMN BILLING.ZINV_SVC_INV_SPC.COM_BAMT_MONTHS IS '미납개월수';
+COMMENT ON COLUMN BILLING.ZINV_SVC_INV_SPC.SURTAX_EXL_AMT IS '부가세제외금액';
+COMMENT ON COLUMN BILLING.ZINV_SVC_INV_SPC.SPLY_PRC_AMT IS '공급가액';
+COMMENT ON COLUMN BILLING.ZINV_SVC_INV_SPC.SURTAX_AMT IS '부가세';
+COMMENT ON COLUMN BILLING.ZINV_SVC_INV_SPC.CREATED_AT IS '생성일시';
+COMMENT ON COLUMN BILLING.ZINV_SVC_INV_SPC.UPDATED_AT IS '수정일시';
+
+COMMIT;

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.skb.billing.wireless.infra.mybatis.mapper.MicropayDetailMapper">
+
+    <!-- 소액결제 내역 조회 -->
+    <select id="selectMicropayDetails" resultType="map">
+        SELECT
+            INV_DT as invDt,
+            ACNT_NUM as acntNum,
+            SER_NUM as serNum,
+            SVC_CD as svcCd,
+            SVC_NUM as svcNum,
+            SVC_MGMT_NUM as svcMgmtNum,
+            WLESS_CNTNTS_INCLD_YN as wlessCntntsIncldYn,
+            SETTL_DTM as settlDtm,
+            SETTL_AMT as settlAmt,
+            SAMT_STL_SVC_NM as samtStlSvcNm,
+            SAMT_STL_USE_SVC_PHON_NUM as samtStlUseSvcPhonNum,
+            SVC_CO_NM as svcCoNm,
+            RL_SELR_NM as rlSelrNm,
+            RL_SELR_CNTC_NUM as rlSelrCntcNum,
+            SAMT_STL_CL_NM as samtStlClNm,
+            SAMT_STL_TYP_CL_NM as samtStlTypClNm,
+            PROXY_CO_NM as proxyCoNm,
+            CUST_CNTR_NUM as custCntrNum,
+            SVC_HOME_PG as svcHomePg
+        FROM BILLING.ZINV_MICROPAY_DTL
+        WHERE INV_DT = #{invDt}
+          AND ACNT_NUM = #{acntNum}
+        ORDER BY SER_NUM
+    </select>
+
+    <!-- 소액결제 건수 조회 -->
+    <select id="countMicropayDetails" resultType="int">
+        SELECT COUNT(*)
+        FROM BILLING.ZINV_MICROPAY_DTL
+        WHERE INV_DT = #{invDt}
+          AND ACNT_NUM = #{acntNum}
+    </select>
+
+</mapper>

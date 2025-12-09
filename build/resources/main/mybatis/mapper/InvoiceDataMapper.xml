@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.skb.billing.wireless.infra.mybatis.mapper.InvoiceDataMapper">
+
+    <select id="selectAll" resultType="map">
+        SELECT
+            INV_DT as invDt,
+            ACNT_NUM as acntNum,
+            INV_AMT as invAmt,
+            COL_BAMT as colBamt,
+            COM_BAMT_MONTHS as comBamtMonths,
+            SURTAX_EXL_AMT as surtaxExlAmt,
+            SPLY_PRC_AMT as splyPrcAmt,
+            SURTAX_AMT as surtaxAmt
+        FROM BILLING.ZINV_SVC_INV_SPC
+        ORDER BY INV_DT, ACNT_NUM
+    </select>
+
+</mapper>

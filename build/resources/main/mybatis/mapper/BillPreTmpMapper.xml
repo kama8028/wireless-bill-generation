@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.skb.billing.wireless.infra.mybatis.mapper.BillPreTmpMapper">
+
+    <select id="selectAll" resultType="map">
+        SELECT
+            BILL_OPER_CYCL_CD as billOperCyclCd,
+            ACNT_NUM as acntNum,
+            BILL_OPER_NUM as billOperNum,
+            REP_SVC_MGMT_NUM as repSvcMgmtNum,
+            REP_SVC_NUM as repSvcNum,
+            CUST_NM as custNm,
+            PRICE_PLAN_NAM as pricePlanNam,
+            BILL_STA_DT as billStaDt,
+            BILL_END_DT as billEndDt,
+            DOC_DT as docDt,
+            PAY_DUE_DT as payDueDt,
+            SVC_CNT as svcCnt,
+            SVC_CD as svcCd,
+            PAY_MTHD_CD as payMthdCd,
+            BILL_ISUE_TYP_CD as billIsueTypCd,
+            UNDELIVERY_CNT as undeliveryCnt,
+            DPST_NM as dpstNm,
+            DPST_NUM as dpstNum,
+            TAX_PRT_YN as taxPrtYn,
+            MICROPAY_YN as micropayYn
+        FROM BILLING.ZINV_BILL_PRE_TMP
+        ORDER BY BILL_OPER_CYCL_CD, ACNT_NUM, BILL_OPER_NUM
+    </select>
+
+</mapper>

@@ -1,0 +1,216 @@
+@startuml 무선청구서 생성 시스템 전체 시퀀스 다이어그램
+!theme plain
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 150
+
+title 무선청구서 생성 시스템 전체 프로세스
+
+actor "배치 스케줄러" as Scheduler
+participant "WirelessBillGenerationApplication" as App
+participant "Spring Batch Framework" as Batch
+participant "WirelessBillGenerationJobConfig" as JobConfig
+participant "PreDataJobListener" as Listener
+
+box "Step 1: 사전 데이터 로드" #LightBlue
+    participant "BillPreTmpLoadTasklet" as Step1
+    participant "BillPreTmpMapper" as Mapper1
+    participant "PreDataContextHolder" as Context
+end box
+
+box "Step 2: 청구 데이터 병합" #LightGreen
+    participant "InvoiceDataTasklet" as Step2
+    participant "InvoiceDataMapper" as Mapper2
+end box
+
+box "Step 3: 발송 제외 대상 확인" #LightYellow
+    participant "BillSendExclusionCheckTasklet" as Step3
+    participant "RestTemplate" as RestClient1
+    participant "Bill Management API" as API1
+end box
+
+box "Step 4: 섹터별 데이터 생성" #LightPink
+    participant "BillSectorEvaluationTasklet" as Step4
+    participant "RestTemplate" as RestClient2
+    participant "Bill Management API" as API2
+    participant "Com01SectorDataTasklet" as COM01
+    participant "Pay01SectorDataTasklet" as PAY01
+    participant "Inv01SectorDataTasklet" as INV01
+    participant "Psc01SectorDataTasklet" as PSC01
+    participant "BillDataMapper" as BillMapper
+end box
+
+database "ZINV_BILL_PRE_TMP" as DB1
+database "ZINV_SVC_INV_SPC" as DB2
+database "ZINV_TMTH_BILL" as DB3
+
+== 시스템 시작 ==
+Scheduler -> App: 배치 실행 요청
+activate App
+App -> Batch: SpringApplication.run()
+activate Batch
+
+Batch -> JobConfig: wirelessBillGenerationJob() 실행
+activate JobConfig
+JobConfig -> Listener: beforeJob()
+activate Listener
+Listener -> Context: clear()
+Context --> Listener: 초기화 완료
+Listener --> JobConfig: Job 시작 준비 완료
+deactivate Listener
+
+== Step 1: ZINV_BILL_PRE_TMP 데이터 로드 ==
+JobConfig -> Step1: step1LoadBillPreTmp() 실행
+activate Step1
+Step1 -> Mapper1: selectAll()
+activate Mapper1
+Mapper1 -> DB1: SELECT * FROM ZINV_BILL_PRE_TMP
+DB1 --> Mapper1: List<Map<String, Object>>
+Mapper1 --> Step1: 사전 데이터 목록
+deactivate Mapper1
+
+loop 각 사전 데이터 처리
+    Step1 -> Step1: Map -> PreData 변환
+    Step1 -> Context: put(preData)
+    Context --> Step1: 저장 완료
+end
+
+Step1 --> JobConfig: Step 1 완료
+deactivate Step1
+
+== Step 2: ZINV_SVC_INV_SPC 데이터 병합 ==
+JobConfig -> Step2: step2MergeInvoiceData() 실행
+activate Step2
+Step2 -> Mapper2: selectAll()
+activate Mapper2
+Mapper2 -> DB2: SELECT * FROM ZINV_SVC_INV_SPC
+DB2 --> Mapper2: List<Map<String, Object>>
+Mapper2 --> Step2: 청구 데이터 목록
+deactivate Mapper2
+
+loop 각 청구 데이터 처리
+    Step2 -> Context: getAll()
+    Context --> Step2: 기존 PreData 목록
+    Step2 -> Step2: acntNum으로 매칭하여 병합
+    Step2 -> Context: update(mergedPreData)
+    Context --> Step2: 업데이트 완료
+end
+
+Step2 --> JobConfig: Step 2 완료
+deactivate Step2
+
+== Step 3: 청구서 발송 제외 대상 확인 ==
+JobConfig -> Step3: step3CheckBillSendExclusion() 실행
+activate Step3
+Step3 -> Context: getAll()
+Context --> Step3: 전체 PreData 목록
+
+loop 각 PreData 처리
+    Step3 -> RestClient1: POST /api/v1/bill-output-conditions/evaluate
+    activate RestClient1
+    RestClient1 -> API1: 발송 제외 대상 평가 요청
+    activate API1
+    API1 --> RestClient1: {shouldOutput: boolean}
+    deactivate API1
+    RestClient1 --> Step3: 평가 결과
+    deactivate RestClient1
+    
+    Step3 -> Step3: billSendExcluded 속성 설정
+    Step3 -> Context: update(preData)
+    Context --> Step3: 업데이트 완료
+end
+
+Step3 --> JobConfig: Step 3 완료
+deactivate Step3
+
+== Step 4: 청구서 섹터별 조건 평가 및 데이터 생성 ==
+JobConfig -> Step4: step4EvaluateBillSectors() 실행
+activate Step4
+Step4 -> Context: getAll()
+Context --> Step4: 전체 PreData 목록
+
+loop 각 PreData 처리 (발송 대상만)
+    alt 발송 제외 대상
+        Step4 -> Step4: 스킵 처리
+    else 발송 대상
+        Step4 -> RestClient2: POST /api/v1/bill-sectors/for-generation
+        activate RestClient2
+        RestClient2 -> API2: 섹터 조건 평가 요청
+        activate API2
+        API2 --> RestClient2: List<{sector, details}>
+        deactivate API2
+        RestClient2 --> Step4: 조건 만족 섹터 목록
+        deactivate RestClient2
+        
+        loop 각 섹터 처리
+            alt sectorCd = "COM01"
+                Step4 -> COM01: generateAndSave(preData, sector, details)
+                activate COM01
+                COM01 -> BillMapper: insertBillData()
+                activate BillMapper
+                BillMapper -> DB3: INSERT INTO ZINV_TMTH_BILL
+                DB3 --> BillMapper: 저장 완료
+                BillMapper --> COM01: 저장 결과
+                deactivate BillMapper
+                COM01 --> Step4: COM01 섹터 생성 완료
+                deactivate COM01
+                
+            else sectorCd = "PAY01"
+                Step4 -> PAY01: generateAndSave(preData, sector, details)
+                activate PAY01
+                PAY01 -> BillMapper: insertBillData()
+                BillMapper -> DB3: INSERT INTO ZINV_TMTH_BILL
+                PAY01 --> Step4: PAY01 섹터 생성 완료
+                deactivate PAY01
+                
+            else sectorCd = "INV01"
+                Step4 -> INV01: generateAndSave(preData, sector, details)
+                activate INV01
+                INV01 -> BillMapper: insertBillData()
+                BillMapper -> DB3: INSERT INTO ZINV_TMTH_BILL
+                INV01 --> Step4: INV01 섹터 생성 완료
+                deactivate INV01
+                
+            else sectorCd = "PSC01"
+                Step4 -> PSC01: generateAndSave(preData, sector, details)
+                activate PSC01
+                PSC01 -> BillMapper: insertBillData()
+                BillMapper -> DB3: INSERT INTO ZINV_TMTH_BILL
+                PSC01 --> Step4: PSC01 섹터 생성 완료
+                deactivate PSC01
+            end
+        end
+    end
+end
+
+Step4 --> JobConfig: Step 4 완료
+deactivate Step4
+
+== 배치 작업 완료 ==
+JobConfig -> Listener: afterJob()
+activate Listener
+Listener -> Listener: 최종 통계 로깅
+Listener --> JobConfig: Job 완료 처리
+deactivate Listener
+
+JobConfig --> Batch: Job 실행 완료
+deactivate JobConfig
+Batch --> App: 배치 실행 결과
+deactivate Batch
+App --> Scheduler: 시스템 종료
+deactivate App
+
+note over Scheduler, DB3
+    **전체 프로세스 요약:**
+    1. ZINV_BILL_PRE_TMP에서 사전 데이터 로드
+    2. ZINV_SVC_INV_SPC에서 청구 데이터 병합
+    3. 외부 API로 발송 제외 대상 확인
+    4. 외부 API로 섹터 조건 평가 후 ZINV_TMTH_BILL에 저장
+    
+    **주요 특징:**
+    - Spring Batch 기반 4단계 처리
+    - 메모리 기반 PreDataContextHolder 사용
+    - 외부 API 연동을 통한 조건 평가
+    - 섹터별 분리된 데이터 생성 로직
+end note
+
+@enduml

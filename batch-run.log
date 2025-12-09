@@ -1,0 +1,179 @@
+Starting a Gradle Daemon, 5 incompatible Daemons could not be reused, use --status for details
+> Task :compileJava
+Note: D:\wireless-bill-generation\src\main\java\com\skb\billing\wireless\batch\tasklet\BillSendExclusionCheckTasklet.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :processResources
+> Task :classes
+> Task :resolveMainClassName
+
+> Task :bootRun
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2025-11-28 18:48:43.310 [main] INFO  c.s.b.w.WirelessBillGenerationApplication - Starting WirelessBillGenerationApplication using Java 17.0.12 with PID 39440 (D:\wireless-bill-generation\build\classes\java\main started by 08551 in D:\wireless-bill-generation)
+2025-11-28 18:48:43.313 [main] DEBUG c.s.b.w.WirelessBillGenerationApplication - Running with Spring Boot v3.2.5, Spring v6.1.6
+2025-11-28 18:48:43.313 [main] INFO  c.s.b.w.WirelessBillGenerationApplication - The following 1 profile is active: "local"
+2025-11-28 18:48:44.369 [main] DEBUG o.m.s.b.a.MybatisAutoConfiguration - Searching for mappers annotated with @Mapper
+2025-11-28 18:48:44.370 [main] DEBUG o.m.s.b.a.MybatisAutoConfiguration - Using auto-configuration base package 'com.skb.billing.wireless'
+2025-11-28 18:48:44.517 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-11-28 18:48:44.542 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 17 ms. Found 0 JPA repository interfaces.
+2025-11-28 18:48:44.644 [main] DEBUG o.m.s.mapper.ClassPathMapperScanner - Identified candidate component class: file [D:\wireless-bill-generation\build\classes\java\main\com\skb\billing\wireless\infra\mybatis\mapper\BillPreTmpMapper.class]
+2025-11-28 18:48:44.644 [main] DEBUG o.m.s.mapper.ClassPathMapperScanner - Identified candidate component class: file [D:\wireless-bill-generation\build\classes\java\main\com\skb\billing\wireless\infra\mybatis\mapper\InvoiceDataMapper.class]
+2025-11-28 18:48:44.645 [main] DEBUG o.m.s.mapper.ClassPathMapperScanner - Creating MapperFactoryBean with name 'billPreTmpMapper' and 'com.skb.billing.wireless.infra.mybatis.mapper.BillPreTmpMapper' mapperInterface
+2025-11-28 18:48:44.649 [main] DEBUG o.m.s.mapper.ClassPathMapperScanner - Creating MapperFactoryBean with name 'invoiceDataMapper' and 'com.skb.billing.wireless.infra.mybatis.mapper.InvoiceDataMapper' mapperInterface
+2025-11-28 18:48:44.869 [main] WARN  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'org.springframework.boot.autoconfigure.jdbc.DataSourceConfiguration$Hikari' of type [org.springframework.boot.autoconfigure.jdbc.DataSourceConfiguration$Hikari] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [jobRegistryBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2025-11-28 18:48:44.899 [main] WARN  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'spring.datasource-org.springframework.boot.autoconfigure.jdbc.DataSourceProperties' of type [org.springframework.boot.autoconfigure.jdbc.DataSourceProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [jobRegistryBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2025-11-28 18:48:44.901 [main] WARN  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration$PooledDataSourceConfiguration' of type [org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration$PooledDataSourceConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [jobRegistryBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2025-11-28 18:48:44.902 [main] WARN  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'jdbcConnectionDetails' of type [org.springframework.boot.autoconfigure.jdbc.PropertiesJdbcConnectionDetails] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [jobRegistryBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2025-11-28 18:48:45.069 [main] WARN  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'dataSource' of type [com.zaxxer.hikari.HikariDataSource] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [jobRegistryBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2025-11-28 18:48:45.073 [main] WARN  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'batchDataSourceConfig' of type [com.skb.billing.wireless.batch.config.BatchDataSourceConfig$$SpringCGLIB$$0] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [jobRegistryBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2025-11-28 18:48:45.080 [main] WARN  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'transactionManager' of type [org.springframework.jdbc.datasource.DataSourceTransactionManager] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [jobRegistryBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2025-11-28 18:48:45.085 [main] WARN  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'spring.batch-org.springframework.boot.autoconfigure.batch.BatchProperties' of type [org.springframework.boot.autoconfigure.batch.BatchProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [jobRegistryBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2025-11-28 18:48:45.091 [main] WARN  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'org.springframework.boot.autoconfigure.batch.BatchAutoConfiguration$SpringBootBatchConfiguration' of type [org.springframework.boot.autoconfigure.batch.BatchAutoConfiguration$SpringBootBatchConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [jobRegistryBeanPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2025-11-28 18:48:45.546 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2025-11-28 18:48:45.568 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-11-28 18:48:45.568 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2025-11-28 18:48:45.728 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-11-28 18:48:45.729 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2358 ms
+2025-11-28 18:48:45.825 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-11-28 18:48:46.827 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection oracle.jdbc.driver.T4CConnection@3a8cea24
+2025-11-28 18:48:46.831 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-11-28 18:48:48.191 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-11-28 18:48:49.355 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.4.Final
+2025-11-28 18:48:50.037 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-11-28 18:48:52.868 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-11-28 18:48:54.111 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-11-28 18:48:57.079 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-11-28 18:48:57.128 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-11-28 18:48:58.835 [main] DEBUG o.m.spring.SqlSessionFactoryBean - Parsed mapper file: 'file [D:\wireless-bill-generation\build\resources\main\mybatis\mapper\BillPreTmpMapper.xml]'
+2025-11-28 18:48:58.987 [main] DEBUG o.m.spring.SqlSessionFactoryBean - Parsed mapper file: 'file [D:\wireless-bill-generation\build\resources\main\mybatis\mapper\InvoiceDataMapper.xml]'
+2025-11-28 18:49:00.447 [main] DEBUG o.s.b.c.c.s.JobRegistryBeanPostProcessor - Registering job: wirelessBillGenerationJob
+2025-11-28 18:49:02.310 [main] DEBUG o.m.s.b.a.MybatisAutoConfiguration - Not found configuration for registering mapper bean using @MapperScan, MapperFactoryBean and MapperScannerConfigurer.
+2025-11-28 18:49:03.532 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8081 (http) with context path ''
+2025-11-28 18:49:03.597 [main] INFO  c.s.b.w.WirelessBillGenerationApplication - Started WirelessBillGenerationApplication in 20.961 seconds (process running for 23.864)
+2025-11-28 18:49:05.041 [main] INFO  o.s.b.c.l.support.SimpleJobLauncher - Job: [SimpleJob: [name=wirelessBillGenerationJob]] launched with the following parameters: [{'runDateTime':'{value=2025-11-28T18:49:03.640481, type=class java.lang.String, identifying=true}'}]
+2025-11-28 18:49:05.048 [main] DEBUG o.s.batch.core.job.AbstractJob - Job execution starting: JobExecution: id=220, version=0, startTime=null, endTime=null, lastUpdated=2025-11-28T18:49:04.911663700, status=STARTING, exitStatus=exitCode=UNKNOWN;exitDescription=, job=[JobInstance: id=120, version=0, Job=[wirelessBillGenerationJob]], jobParameters=[{'runDateTime':'{value=2025-11-28T18:49:03.640481, type=class java.lang.String, identifying=true}'}]
+2025-11-28 18:49:05.199 [main] INFO  c.s.b.w.b.l.PreDataJobListener - ========================================
+2025-11-28 18:49:05.201 [main] INFO  c.s.b.w.b.l.PreDataJobListener - ë¬´ì„ ì²?êµ¬ì„œ ? •ë°œí–‰ Job ?‹œ?ž‘
+2025-11-28 18:49:05.201 [main] INFO  c.s.b.w.b.l.PreDataJobListener - ========================================
+2025-11-28 18:49:05.201 [main] INFO  c.s.b.w.c.c.PreDataContextHolder - PreDataContextHolder ì´ˆê¸°?™” ?™„ë£?
+2025-11-28 18:49:05.291 [main] INFO  o.s.batch.core.job.SimpleStepHandler - Executing step: [step1LoadBillPreTmp]
+2025-11-28 18:49:05.291 [main] DEBUG o.s.batch.core.step.AbstractStep - Executing: id=140
+2025-11-28 18:49:05.397 [main] DEBUG o.s.b.repeat.support.RepeatTemplate - Starting repeat context.
+2025-11-28 18:49:05.402 [main] DEBUG o.s.b.repeat.support.RepeatTemplate - Repeat operation about to start at count=1
+2025-11-28 18:49:05.403 [main] DEBUG o.s.b.c.s.c.StepContextRepeatCallback - Preparing chunk execution for StepContext: org.springframework.batch.core.scope.context.StepContext@28d97205
+2025-11-28 18:49:05.405 [main] DEBUG o.s.b.c.s.c.StepContextRepeatCallback - Chunk execution starting: queue size=0
+2025-11-28 18:49:05.420 [main] INFO  c.s.b.w.b.t.BillPreTmpLoadTasklet - ========== Step 1: ZINV_BILL_PRE_TMP ?°?´?„° ë¡œë“œ ?‹œ?ž‘ ==========
+2025-11-28 18:49:05.447 [main] DEBUG org.mybatis.spring.SqlSessionUtils - Creating a new SqlSession
+2025-11-28 18:49:05.476 [main] DEBUG org.mybatis.spring.SqlSessionUtils - Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1e489957]
+2025-11-28 18:49:05.541 [main] DEBUG o.m.s.t.SpringManagedTransaction - JDBC Connection [HikariProxyConnection@312068212 wrapping oracle.jdbc.driver.T4CConnection@3a8cea24] will be managed by Spring
+2025-11-28 18:49:05.553 [main] DEBUG c.s.b.w.i.m.m.B.selectAll - ==>  Preparing: SELECT BILL_OPER_CYCL_CD as billOperCyclCd, ACNT_NUM as acntNum, BILL_OPER_NUM as billOperNum, REP_SVC_MGMT_NUM as repSvcMgmtNum, REP_SVC_NUM as repSvcNum, CUST_NM as custNm, PRICE_PLAN_NAM as pricePlanNam, BILL_STA_DT as billStaDt, BILL_END_DT as billEndDt, DOC_DT as docDt, PAY_DUE_DT as payDueDt, SVC_CNT as svcCnt, SVC_CD as svcCd, PAY_MTHD_CD as payMthdCd, BILL_ISUE_TYP_CD as billIsueTypCd, UNDELIVERY_CNT as undeliveryCnt, DPST_NM as dpstNm, DPST_NUM as dpstNum, TAX_PRT_YN as taxPrtYn FROM BILLING.ZINV_BILL_PRE_TMP ORDER BY BILL_OPER_CYCL_CD, ACNT_NUM, BILL_OPER_NUM
+2025-11-28 18:49:05.651 [main] DEBUG c.s.b.w.i.m.m.B.selectAll - ==> Parameters: 
+2025-11-28 18:49:06.115 [main] DEBUG c.s.b.w.i.m.m.B.selectAll - <==      Total: 2
+2025-11-28 18:49:06.129 [main] DEBUG org.mybatis.spring.SqlSessionUtils - Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1e489957]
+2025-11-28 18:49:06.130 [main] INFO  c.s.b.w.b.t.BillPreTmpLoadTasklet - ì¡°íšŒ?œ ?°?´?„° ê±´ìˆ˜: 2
+2025-11-28 18:49:06.139 [main] DEBUG c.s.b.w.b.t.BillPreTmpLoadTasklet - ì¡°íšŒ?œ ?°?´?„° ?‚¤: [ACNTNUM, PRICEPLANNAM, PAYDUEDT, BILLOPERNUM, BILLISUETYPCD, UNDELIVERYCNT, DOCDT, PAYMTHDCD, TAXPRTYN, REPSVCNUM, BILLOPERCYCLCD, BILLENDDT, BILLSTADT, SVCCNT, SVCCD, REPSVCMGMTNUM, CUSTNM, DPSTNM, DPSTNUM]
+2025-11-28 18:49:06.143 [main] DEBUG c.s.b.w.b.t.BillPreTmpLoadTasklet - ì¡°íšŒ?œ ?°?´?„°: {ACNTNUM=6123456789, PRICEPLANNAM=T?”Œ?žœ, PAYDUEDT=20251115, BILLOPERNUM=SAA001, BILLISUETYPCD=01, UNDELIVERYCNT=0, DOCDT=20251103, PAYMTHDCD=01, TAXPRTYN=Y, REPSVCNUM=01012345678, BILLOPERCYCLCD=02, BILLENDDT=20251031, BILLSTADT=20251001, SVCCNT=3, SVCCD=C, REPSVCMGMTNUM=7123456789, CUSTNM=ê¹?ë¯¼ìˆ˜, DPSTNM=?•˜?‚˜???–‰, DPSTNUM=123-456-78901}
+2025-11-28 18:49:06.148 [main] DEBUG c.s.b.w.b.t.BillPreTmpLoadTasklet - ì¶”ì¶œ?œ PK - billOperCyclCd: 02, acntNum: 6123456789, billOperNum: SAA001
+2025-11-28 18:49:06.149 [main] DEBUG c.s.b.w.c.c.PreDataContextHolder - PreData ???ž¥: 02|6123456789|SAA001
+2025-11-28 18:49:06.149 [main] DEBUG c.s.b.w.b.t.BillPreTmpLoadTasklet - ì¡°íšŒ?œ ?°?´?„° ?‚¤: [ACNTNUM, PRICEPLANNAM, PAYDUEDT, BILLOPERNUM, BILLISUETYPCD, UNDELIVERYCNT, DOCDT, PAYMTHDCD, TAXPRTYN, REPSVCNUM, BILLOPERCYCLCD, BILLENDDT, BILLSTADT, SVCCNT, SVCCD, REPSVCMGMTNUM, CUSTNM, DPSTNM, DPSTNUM]
+2025-11-28 18:49:06.149 [main] DEBUG c.s.b.w.b.t.BillPreTmpLoadTasklet - ì¡°íšŒ?œ ?°?´?„°: {ACNTNUM=6234567890, PRICEPLANNAM=5GX ?”„?¼?ž„, PAYDUEDT=20251121, BILLOPERNUM=SZG001, BILLISUETYPCD=02, UNDELIVERYCNT=0, DOCDT=20251103, PAYMTHDCD=02, TAXPRTYN=Y, REPSVCNUM=01023456789, BILLOPERCYCLCD=02, BILLENDDT=20251031, BILLSTADT=20251001, SVCCNT=5, SVCCD=C, REPSVCMGMTNUM=7234567890, CUSTNM=?´?„œ?—°, DPSTNM=?š°ë¦¬ì??–‰, DPSTNUM=234-567-89012}
+2025-11-28 18:49:06.149 [main] DEBUG c.s.b.w.b.t.BillPreTmpLoadTasklet - ì¶”ì¶œ?œ PK - billOperCyclCd: 02, acntNum: 6234567890, billOperNum: SZG001
+2025-11-28 18:49:06.149 [main] DEBUG c.s.b.w.c.c.PreDataContextHolder - PreData ???ž¥: 02|6234567890|SZG001
+2025-11-28 18:49:06.158 [main] INFO  c.s.b.w.b.t.BillPreTmpLoadTasklet - PreDataContextHolder ???ž¥ ?™„ë£?: 2 ê±?
+2025-11-28 18:49:06.158 [main] INFO  c.s.b.w.b.t.BillPreTmpLoadTasklet - ========== Step 1: ZINV_BILL_PRE_TMP ?°?´?„° ë¡œë“œ ?™„ë£? ==========
+2025-11-28 18:49:06.197 [main] DEBUG o.s.b.core.step.tasklet.TaskletStep - Applying contribution: [StepContribution: read=0, written=0, filtered=0, readSkips=0, writeSkips=0, processSkips=0, exitStatus=EXECUTING]
+2025-11-28 18:49:06.226 [main] DEBUG o.s.b.core.step.tasklet.TaskletStep - Saving step execution before commit: StepExecution: id=140, version=1, name=step1LoadBillPreTmp, status=STARTED, exitStatus=EXECUTING, readCount=0, filterCount=0, writeCount=0 readSkipCount=0, writeSkipCount=0, processSkipCount=0, commitCount=1, rollbackCount=0, exitDescription=
+2025-11-28 18:49:06.265 [main] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1e489957]
+2025-11-28 18:49:06.267 [main] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1e489957]
+2025-11-28 18:49:06.271 [main] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1e489957]
+2025-11-28 18:49:06.292 [main] DEBUG o.s.b.repeat.support.RepeatTemplate - Repeat is complete according to policy and result value.
+2025-11-28 18:49:06.293 [main] DEBUG o.s.batch.core.step.AbstractStep - Step execution success: id=140
+2025-11-28 18:49:06.333 [main] INFO  o.s.batch.core.step.AbstractStep - Step: [step1LoadBillPreTmp] executed in 1s35ms
+2025-11-28 18:49:06.375 [main] DEBUG o.s.batch.core.step.AbstractStep - Step execution complete: StepExecution: id=140, version=3, name=step1LoadBillPreTmp, status=COMPLETED, exitStatus=COMPLETED, readCount=0, filterCount=0, writeCount=0 readSkipCount=0, writeSkipCount=0, processSkipCount=0, commitCount=1, rollbackCount=0
+2025-11-28 18:49:06.470 [main] INFO  o.s.batch.core.job.SimpleStepHandler - Executing step: [step2MergeInvoiceData]
+2025-11-28 18:49:06.470 [main] DEBUG o.s.batch.core.step.AbstractStep - Executing: id=141
+2025-11-28 18:49:06.510 [main] DEBUG o.s.b.repeat.support.RepeatTemplate - Starting repeat context.
+2025-11-28 18:49:06.512 [main] DEBUG o.s.b.repeat.support.RepeatTemplate - Repeat operation about to start at count=1
+2025-11-28 18:49:06.512 [main] DEBUG o.s.b.c.s.c.StepContextRepeatCallback - Preparing chunk execution for StepContext: org.springframework.batch.core.scope.context.StepContext@12925d2
+2025-11-28 18:49:06.513 [main] DEBUG o.s.b.c.s.c.StepContextRepeatCallback - Chunk execution starting: queue size=0
+2025-11-28 18:49:06.518 [main] INFO  c.s.b.w.b.tasklet.InvoiceDataTasklet - ========== Step 2: ZINV_SVC_INV_SPC ?°?´?„° ë³‘í•© ?‹œ?ž‘ ==========
+2025-11-28 18:49:06.522 [main] DEBUG org.mybatis.spring.SqlSessionUtils - Creating a new SqlSession
+2025-11-28 18:49:06.523 [main] DEBUG org.mybatis.spring.SqlSessionUtils - Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3a83cfbc]
+2025-11-28 18:49:06.526 [main] DEBUG o.m.s.t.SpringManagedTransaction - JDBC Connection [HikariProxyConnection@600865491 wrapping oracle.jdbc.driver.T4CConnection@3a8cea24] will be managed by Spring
+2025-11-28 18:49:06.527 [main] DEBUG c.s.b.w.i.m.m.I.selectAll - ==>  Preparing: SELECT INV_DT as invDt, ACNT_NUM as acntNum, INV_AMT as invAmt, COL_BAMT as colBamt, COM_BAMT_MONTHS as comBamtMonths, SURTAX_EXL_AMT as surtaxExlAmt, SPLY_PRC_AMT as splyPrcAmt, SURTAX_AMT as surtaxAmt FROM BILLING.ZINV_SVC_INV_SPC ORDER BY INV_DT, ACNT_NUM
+2025-11-28 18:49:06.529 [main] DEBUG c.s.b.w.i.m.m.I.selectAll - ==> Parameters: 
+2025-11-28 18:49:06.549 [main] DEBUG c.s.b.w.i.m.m.I.selectAll - <==      Total: 2
+2025-11-28 18:49:06.554 [main] DEBUG org.mybatis.spring.SqlSessionUtils - Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3a83cfbc]
+2025-11-28 18:49:06.554 [main] INFO  c.s.b.w.b.tasklet.InvoiceDataTasklet - ì¡°íšŒ?œ ì²?êµ? ?°?´?„° ê±´ìˆ˜: 2
+2025-11-28 18:49:06.555 [main] DEBUG c.s.b.w.b.tasklet.InvoiceDataTasklet - ì²?êµ? ?°?´?„° ?‚¤: [ACNTNUM, INVAMT, COMBAMTMONTHS, SURTAXEXLAMT, INVDT, COLBAMT, SURTAXAMT, SPLYPRCAMT]
+2025-11-28 18:49:06.575 [main] DEBUG c.s.b.w.b.tasklet.InvoiceDataTasklet - ì²?êµ? ?°?´?„°: {ACNTNUM=6123456789, INVAMT=50, COMBAMTMONTHS=0, SURTAXEXLAMT=45.45, INVDT=20251031, COLBAMT=0, SURTAXAMT=4.55, SPLYPRCAMT=45.45}
+2025-11-28 18:49:06.577 [main] DEBUG c.s.b.w.b.tasklet.InvoiceDataTasklet - ì¶”ì¶œ?œ acntNum: 6123456789
+2025-11-28 18:49:06.585 [main] DEBUG c.s.b.w.b.tasklet.InvoiceDataTasklet - ë¹„êµ - PreData acntNum: 6123456789 vs Invoice acntNum: 6123456789
+2025-11-28 18:49:06.595 [main] DEBUG c.s.b.w.c.c.PreDataContextHolder - PreData ?—…?°?´?Š¸: 02|6123456789|SAA001
+2025-11-28 18:49:06.596 [main] DEBUG c.s.b.w.b.tasklet.InvoiceDataTasklet - ì²?êµ? ?°?´?„° ?‚¤: [ACNTNUM, INVAMT, COMBAMTMONTHS, SURTAXEXLAMT, INVDT, COLBAMT, SURTAXAMT, SPLYPRCAMT]
+2025-11-28 18:49:06.607 [main] DEBUG c.s.b.w.b.tasklet.InvoiceDataTasklet - ì²?êµ? ?°?´?„°: {ACNTNUM=6234567890, INVAMT=78500, COMBAMTMONTHS=0, SURTAXEXLAMT=71363.64, INVDT=20251031, COLBAMT=0, SURTAXAMT=7136.36, SPLYPRCAMT=71363.64}
+2025-11-28 18:49:06.607 [main] DEBUG c.s.b.w.b.tasklet.InvoiceDataTasklet - ì¶”ì¶œ?œ acntNum: 6234567890
+2025-11-28 18:49:06.608 [main] DEBUG c.s.b.w.b.tasklet.InvoiceDataTasklet - ë¹„êµ - PreData acntNum: 6123456789 vs Invoice acntNum: 6234567890
+2025-11-28 18:49:06.608 [main] DEBUG c.s.b.w.b.tasklet.InvoiceDataTasklet - ë¹„êµ - PreData acntNum: 6234567890 vs Invoice acntNum: 6234567890
+2025-11-28 18:49:06.615 [main] DEBUG c.s.b.w.c.c.PreDataContextHolder - PreData ?—…?°?´?Š¸: 02|6234567890|SZG001
+2025-11-28 18:49:06.615 [main] INFO  c.s.b.w.b.tasklet.InvoiceDataTasklet - ë³‘í•© ?™„ë£?: 2 ê±?, ë¯¸ì¡´?ž¬: 0 ê±?
+2025-11-28 18:49:06.616 [main] INFO  c.s.b.w.b.tasklet.InvoiceDataTasklet - ========== Step 2: ZINV_SVC_INV_SPC ?°?´?„° ë³‘í•© ?™„ë£? ==========
+2025-11-28 18:49:06.618 [main] DEBUG o.s.b.core.step.tasklet.TaskletStep - Applying contribution: [StepContribution: read=0, written=0, filtered=0, readSkips=0, writeSkips=0, processSkips=0, exitStatus=EXECUTING]
+2025-11-28 18:49:06.642 [main] DEBUG o.s.b.core.step.tasklet.TaskletStep - Saving step execution before commit: StepExecution: id=141, version=1, name=step2MergeInvoiceData, status=STARTED, exitStatus=EXECUTING, readCount=0, filterCount=0, writeCount=0 readSkipCount=0, writeSkipCount=0, processSkipCount=0, commitCount=1, rollbackCount=0, exitDescription=
+2025-11-28 18:49:06.663 [main] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3a83cfbc]
+2025-11-28 18:49:06.663 [main] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3a83cfbc]
+2025-11-28 18:49:06.663 [main] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3a83cfbc]
+2025-11-28 18:49:06.681 [main] DEBUG o.s.b.repeat.support.RepeatTemplate - Repeat is complete according to policy and result value.
+2025-11-28 18:49:06.683 [main] DEBUG o.s.batch.core.step.AbstractStep - Step execution success: id=141
+2025-11-28 18:49:06.727 [main] INFO  o.s.batch.core.step.AbstractStep - Step: [step2MergeInvoiceData] executed in 257ms
+2025-11-28 18:49:06.812 [main] DEBUG o.s.batch.core.step.AbstractStep - Step execution complete: StepExecution: id=141, version=3, name=step2MergeInvoiceData, status=COMPLETED, exitStatus=COMPLETED, readCount=0, filterCount=0, writeCount=0 readSkipCount=0, writeSkipCount=0, processSkipCount=0, commitCount=1, rollbackCount=0
+2025-11-28 18:49:07.011 [main] INFO  o.s.batch.core.job.SimpleStepHandler - Executing step: [step3CheckBillSendExclusion]
+2025-11-28 18:49:07.012 [main] DEBUG o.s.batch.core.step.AbstractStep - Executing: id=142
+2025-11-28 18:49:07.081 [main] DEBUG o.s.b.repeat.support.RepeatTemplate - Starting repeat context.
+2025-11-28 18:49:07.082 [main] DEBUG o.s.b.repeat.support.RepeatTemplate - Repeat operation about to start at count=1
+2025-11-28 18:49:07.082 [main] DEBUG o.s.b.c.s.c.StepContextRepeatCallback - Preparing chunk execution for StepContext: org.springframework.batch.core.scope.context.StepContext@52b6561b
+2025-11-28 18:49:07.082 [main] DEBUG o.s.b.c.s.c.StepContextRepeatCallback - Chunk execution starting: queue size=0
+2025-11-28 18:49:07.082 [main] INFO  c.s.b.w.b.t.BillSendExclusionCheckTasklet - ========== Step 3: ì²?êµ¬ì„œ ë°œì†¡ ? œ?™¸ ???ƒ ?™•?¸ ?‹œ?ž‘ ==========
+2025-11-28 18:49:07.082 [main] DEBUG c.s.b.w.b.t.BillSendExclusionCheckTasklet - ê³„ì • ?™•?¸ ?‹œ?ž‘ - acntNum: 6123456789, billOperNum: SAA001
+2025-11-28 18:49:08.815 [main] INFO  c.s.b.w.b.t.BillSendExclusionCheckTasklet - ì²?êµ¬ì„œ ë°œì†¡ ? œ?™¸ ???ƒ - acntNum: 6123456789
+2025-11-28 18:49:08.815 [main] DEBUG c.s.b.w.c.c.PreDataContextHolder - PreData ?—…?°?´?Š¸: 02|6123456789|SAA001
+2025-11-28 18:49:08.816 [main] DEBUG c.s.b.w.b.t.BillSendExclusionCheckTasklet - ê³„ì • ?™•?¸ ?‹œ?ž‘ - acntNum: 6234567890, billOperNum: SZG001
+2025-11-28 18:49:09.022 [main] DEBUG c.s.b.w.b.t.BillSendExclusionCheckTasklet - ì²?êµ¬ì„œ ë°œì†¡ ???ƒ - acntNum: 6234567890
+2025-11-28 18:49:09.022 [main] DEBUG c.s.b.w.c.c.PreDataContextHolder - PreData ?—…?°?´?Š¸: 02|6234567890|SZG001
+2025-11-28 18:49:09.022 [main] INFO  c.s.b.w.b.t.BillSendExclusionCheckTasklet - ========== Step 3: ì²?êµ¬ì„œ ë°œì†¡ ? œ?™¸ ???ƒ ?™•?¸ ?™„ë£? ==========
+2025-11-28 18:49:09.023 [main] INFO  c.s.b.w.b.t.BillSendExclusionCheckTasklet - ? „ì²?: 2 ê±?, ë°œì†¡ ? œ?™¸: 1 ê±?, ë°œì†¡ ???ƒ: 1 ê±?, ?˜¤ë¥?: 0 ê±?
+2025-11-28 18:49:09.023 [main] DEBUG o.s.b.core.step.tasklet.TaskletStep - Applying contribution: [StepContribution: read=0, written=0, filtered=0, readSkips=0, writeSkips=0, processSkips=0, exitStatus=EXECUTING]
+2025-11-28 18:49:09.037 [main] DEBUG o.s.b.core.step.tasklet.TaskletStep - Saving step execution before commit: StepExecution: id=142, version=1, name=step3CheckBillSendExclusion, status=STARTED, exitStatus=EXECUTING, readCount=0, filterCount=0, writeCount=0 readSkipCount=0, writeSkipCount=0, processSkipCount=0, commitCount=1, rollbackCount=0, exitDescription=
+2025-11-28 18:49:09.072 [main] DEBUG o.s.b.repeat.support.RepeatTemplate - Repeat is complete according to policy and result value.
+2025-11-28 18:49:09.073 [main] DEBUG o.s.batch.core.step.AbstractStep - Step execution success: id=142
+2025-11-28 18:49:09.097 [main] INFO  o.s.batch.core.step.AbstractStep - Step: [step3CheckBillSendExclusion] executed in 2s85ms
+2025-11-28 18:49:09.151 [main] DEBUG o.s.batch.core.step.AbstractStep - Step execution complete: StepExecution: id=142, version=3, name=step3CheckBillSendExclusion, status=COMPLETED, exitStatus=COMPLETED, readCount=0, filterCount=0, writeCount=0 readSkipCount=0, writeSkipCount=0, processSkipCount=0, commitCount=1, rollbackCount=0
+2025-11-28 18:49:09.194 [main] DEBUG o.s.batch.core.job.AbstractJob - Upgrading JobExecution status: StepExecution: id=142, version=3, name=step3CheckBillSendExclusion, status=COMPLETED, exitStatus=COMPLETED, readCount=0, filterCount=0, writeCount=0 readSkipCount=0, writeSkipCount=0, processSkipCount=0, commitCount=1, rollbackCount=0, exitDescription=
+2025-11-28 18:49:09.195 [main] DEBUG o.s.batch.core.job.AbstractJob - Job execution complete: JobExecution: id=220, version=1, startTime=2025-11-28T18:49:05.147257700, endTime=null, lastUpdated=2025-11-28T18:49:05.148258700, status=COMPLETED, exitStatus=exitCode=COMPLETED;exitDescription=, job=[JobInstance: id=120, version=0, Job=[wirelessBillGenerationJob]], jobParameters=[{'runDateTime':'{value=2025-11-28T18:49:03.640481, type=class java.lang.String, identifying=true}'}]
+2025-11-28 18:49:09.212 [main] INFO  c.s.b.w.b.l.PreDataJobListener - ========================================
+2025-11-28 18:49:09.212 [main] INFO  c.s.b.w.b.l.PreDataJobListener - ë¬´ì„ ì²?êµ¬ì„œ ? •ë°œí–‰ Job ì¢…ë£Œ
+2025-11-28 18:49:09.212 [main] INFO  c.s.b.w.b.l.PreDataJobListener - ìµœì¢… PreData ê±´ìˆ˜: 2
+2025-11-28 18:49:09.212 [main] INFO  c.s.b.w.b.l.PreDataJobListener - Job ?ƒ?ƒœ: COMPLETED
+2025-11-28 18:49:09.212 [main] INFO  c.s.b.w.b.l.PreDataJobListener - ========================================
+2025-11-28 18:49:09.270 [main] INFO  o.s.b.c.l.support.SimpleJobLauncher - Job: [SimpleJob: [name=wirelessBillGenerationJob]] completed with the following parameters: [{'runDateTime':'{value=2025-11-28T18:49:03.640481, type=class java.lang.String, identifying=true}'}] and the following status: [COMPLETED] in 4s64ms
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Gradle build daemon has been stopped: stop command received
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+0Àº(´Â) ¿¹»óµÇÁö ¾Ê¾Ò½À´Ï´Ù.

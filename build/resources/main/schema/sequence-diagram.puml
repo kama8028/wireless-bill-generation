@@ -1,0 +1,59 @@
+@startuml
+participant "Spring Batch" as Batch
+participant "BillSectorEvaluationTasklet" as BET
+participant "PreDataContextHolder" as CH
+participant "RestTemplate" as RT
+participant "Bill Management API" as API
+participant "Com01SectorDataTasklet" as COM
+participant "Pay01SectorDataTasklet" as PAY
+participant "Inv01SectorDataTasklet" as INV
+participant "Psc01SectorDataTasklet" as PSC
+
+Batch -> BET: execute(contribution, chunkContext)
+activate BET
+
+BET -> CH: getAll()
+CH --> BET: List<PreData>
+
+loop 각 PreData 처리
+    alt 발송 제외 대상
+        BET -> BET: 스킵 (billSendExcluded = true)
+    else 발송 대상
+        BET -> BET: getSectorsForGeneration(billOperCyclCd, billStdDivCd, preData)
+        activate BET
+        
+        BET -> RT: exchange(POST /api/v1/bill-sectors/for-generation)
+        RT -> API: POST 요청\n(billOperCyclCd, billStdDivCd, preData)
+        API --> RT: List<Map<String, Object>>\n(섹터 + 상세)
+        RT --> BET: ResponseEntity
+        deactivate BET
+        
+        loop 각 섹터 처리
+            BET -> BET: processSectorData(preData, sector, details, sectorCd)
+            activate BET
+            
+            alt sectorCd = "COM01"
+                BET -> COM: generateAndSave(preData, sector, details)
+                COM --> BET: 완료
+            else sectorCd = "PAY01"
+                BET -> PAY: generateAndSave(preData, sector, details)
+                PAY --> BET: 완료
+            else sectorCd = "INV01"
+                BET -> INV: generateAndSave(preData, sector, details)
+                INV --> BET: 완료
+            else sectorCd = "PSC01"
+                BET -> PSC: generateAndSave(preData, sector, details)
+                PSC --> BET: 완료
+            else 알 수 없는 섹터
+                BET -> BET: 경고 로그
+            end
+            
+            deactivate BET
+        end
+    end
+end
+
+BET --> Batch: RepeatStatus.FINISHED
+deactivate BET
+
+@enduml

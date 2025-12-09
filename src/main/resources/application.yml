@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: wireless-bill-generation
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+
+  datasource:
+    driver-class-name: oracle.jdbc.OracleDriver
+    url: ${DB_URL:jdbc:oracle:thin:@localhost:1521/FREEPDB1}
+    username: ${DB_USERNAME:billing123}
+    password: ${DB_PASSWORD:billing123}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      schema: BILLING  # 기본 스키마 설정
+      auto-commit: true
+
+  jpa:
+    database-platform: org.hibernate.dialect.OracleDialect
+    hibernate:
+      ddl-auto: none  # validate에서 none으로 변경
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false  # JPA open-in-view 비활성화
+
+  batch:
+    jdbc:
+      initialize-schema: always  # 배치 메타 테이블 자동 생성
+    job:
+      enabled: false  # 자동 실행 비활성화 (JobParameterConfig에서 수동 실행)
+
+mybatis:
+  mapper-locations: classpath:mybatis/mapper/**/*.xml
+  type-aliases-package: com.skb.billing.wireless.domain.model
+  configuration:
+    map-underscore-to-camel-case: true
+    default-fetch-size: 1000
+    default-statement-timeout: 300
+
+logging:
+  level:
+    com.skb.billing: DEBUG
+    org.springframework.batch: DEBUG
+    org.mybatis: DEBUG
+  charset:
+    console: UTF-8
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+server:
+  port: ${SERVER_PORT:8081}
+
+# 청구서 관리 API 설정
+bill:
+  management:
+    api:
+      url: ${BILL_MANAGEMENT_API_URL:http://localhost:8080}
